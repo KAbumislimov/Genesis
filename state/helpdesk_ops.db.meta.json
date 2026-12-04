@@ -1,6 +1,6 @@
 {
-  "core": "c679a74ff746e688e5f4a855c34b4759404a9ddca8a48ade7eed12e9588f1092",
+  "core": "d43b2283aa883a2d4e60d0a268e3c2b0c329df31054825e45b23a4ecb2a5593a",
   "how": "gzip + openssl enc -aes-256-cbc -pbkdf2 -iter 200000; ключ — BACKUP_VAULT_PASS из campus-secrets/server/.env",
-  "ts": 1796290276.997619,
-  "when": "2026-12-03 13:31"
+  "ts": 1796376696.070284,
+  "when": "2026-12-04 13:31"
 }
