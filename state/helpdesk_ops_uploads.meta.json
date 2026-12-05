@@ -1,6 +1,6 @@
 {
-  "core": "249f6754771293b2b9fdbf9d23fc7e566a14182f9dbe724e952bae0f7f9f2e2f",
+  "core": "fba520fc0f6f02615260495fb18f10e92a6e7123d7a38f1423107b31fd725116",
   "how": "tar.gz + openssl enc -aes-256-cbc -pbkdf2",
-  "ts": 1796371679.7485502,
-  "when": "2026-12-04 12:07"
+  "ts": 1796458091.788377,
+  "when": "2026-12-05 12:08"
 }
