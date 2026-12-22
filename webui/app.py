@@ -3191,7 +3191,7 @@ MINUTA_PATHS = {
     'client2':  '/home/client2/special/minuta_molchaniya.mp3',
     'cgtk': '/home/cgtk/special/minuta_molchaniya.mp3',
 }
-MINUTA_VOL = 150
+MINUTA_VOL = 100
 # Центральная копия файла (sukut.mp3 = тот же файл, что minuta_molchaniya.mp3 на Клиент 1е): при запуске сама попадает на любой кампус, где её ещё нет
 MINUTA_FILE = os.path.join(os.environ.get('SPECIAL_SOUNDS_DIR', '/data/special_sounds'), 'sukut.mp3')
 
@@ -3199,7 +3199,7 @@ MINUTA_FILE = os.path.join(os.environ.get('SPECIAL_SOUNDS_DIR', '/data/special_s
 # stored in `settings` (same key-value table silence_mode/wallpaper_default
 # already use), so a slider on the page actually persists and actually
 # takes effect on the very next play, not just a cosmetic UI value.
-_SPECIAL_VOL_DEFAULTS = {'himn': 150, 'minuta': MINUTA_VOL, 'alarm': 155}
+_SPECIAL_VOL_DEFAULTS = {'himn': 100, 'minuta': MINUTA_VOL, 'alarm': 155}
 _SPECIAL_VOL_KEYS = ('himn', 'minuta', 'alarm')
 
 def _get_special_vol(kind):
