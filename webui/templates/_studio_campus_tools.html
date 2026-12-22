@@ -28,3 +28,21 @@
           </div>
         </div>
       </div>
+      {# 2026-12-23: показывать только рабочие (онлайн) кампусы — офлайн прячем в
+         переключателе/списке, счётчик «всего» убран. Вернётся сам, как только машина онлайн. #}
+      <script>
+      (function(){
+        function sync(){
+          var tiles = document.querySelectorAll('[data-tile][data-key]');
+          if (!tiles.length) return;
+          tiles.forEach(function(t){
+            var off = t.dataset.state === 'offline', k = t.dataset.key;
+            document.querySelectorAll('.cpm-campus-pill[data-campus="' + k + '"]').forEach(function(c){ c.style.display = off ? 'none' : ''; });
+            document.querySelectorAll('#campusSelect option[value="' + k + '"]').forEach(function(o){ o.hidden = off; o.disabled = off; });
+          });
+          document.querySelectorAll('[data-stat="total"]').forEach(function(el){ var c = el.closest('.cnt') || el.parentNode; if (c) c.style.display = 'none'; });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
+        setInterval(sync, 2000);
+      })();
+      </script>

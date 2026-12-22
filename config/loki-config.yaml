@@ -23,3 +23,23 @@ schema_config:
         period: 24h
 ruler:
   alertmanager_url: http://localhost:9093
+
+# 2026-12-23: дашборды Grafana падали с «too many outstanding requests» —
+# очередь запросов по умолчанию мала, а 24-часовые панели дробятся на десятки подзапросов.
+query_scheduler:
+  max_outstanding_requests_per_tenant: 4096
+frontend:
+  max_outstanding_per_tenant: 4096
+  compress_responses: true
+query_range:
+  parallelise_shardable_queries: true
+  cache_results: true
+  results_cache:
+    cache:
+      embedded_cache:
+        enabled: true
+        max_size_mb: 200
+limits_config:
+  split_queries_by_interval: 2h
+  max_query_parallelism: 32
+  max_entries_limit_per_query: 10000

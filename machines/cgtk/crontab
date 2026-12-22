@@ -11,7 +11,7 @@ HOME=/home/cgtk
 59 7 * * 1-5 /home/cgtk/campus-cron-stop-notify.sh
 
 # Гимн (только понедельник)
-0 8 * * 1 MEDIA_ROOT=/home/cgtk/Media LOG_FILE=/home/cgtk/action.log /home/cgtk/campus-cron-media-notify.sh himn 100
+0 8 * * 1 MEDIA_ROOT=/home/cgtk/Media LOG_FILE=/home/cgtk/action.log /home/cgtk/campus-cron-media-notify.sh himn 130
 3 8 * * 1 /home/cgtk/campus-cron-stop-notify.sh
 
 # Перемены 1-9 — ВРЕМЕННО ОТКЛЮЧЕНО

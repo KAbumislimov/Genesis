@@ -29,32 +29,10 @@ scrape_configs:
           host: campus-server
           __path__: /var/log/secure
   # client1 и client2 шлют логи сами через Promtail (push в Loki)
-  # Контейнеры tg-campus-bot / tg-campus-client2 (Telegram) — отдельный job
-  - job_name: docker_campus_bots
-    docker_sd_configs:
-      - host: unix:///var/run/docker.sock
-        refresh_interval: 15s
-    relabel_configs:
-      - action: keep
-        source_labels: [__meta_docker_container_name]
-        regex: .*tg-campus-(bot|client2).*
-      - action: replace
-        source_labels: [__meta_docker_container_name]
-        regex: .*
-        replacement: campus-server
-        target_label: host
-      - action: replace
-        source_labels: [__meta_docker_container_name]
-        regex: .*
-        replacement: campus_telegram_bot
-        target_label: job
-      - action: replace
-        source_labels: [__meta_docker_container_name]
-        regex: /?(.*)
-        replacement: ${1}
-        target_label: container
-    pipeline_stages:
-      - docker: {}
+  # Telegram-боты (client1, cgtk) теперь systemd-сервисы, а не docker-контейнеры
+  # (job docker_campus_bots на несуществующие tg-campus-bot/tg-campus-client2
+  # удалён 2026-12-23 — висел с 12 июня в бесконечном ретрае старых записей,
+  # ~15 млн строк "entry ... timestamp too old" в логе promtail)
   - job_name: campus_bot_server
     static_configs:
       - targets: [localhost]

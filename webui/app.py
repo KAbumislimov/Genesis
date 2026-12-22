@@ -1437,18 +1437,18 @@ _sched_lock = threading.Lock()
 # совпадают с тем, что реально стоит в кроне.
 PEREM_SLOTS = [e['file'][:-4] for e in _SCHEDULE_DEFAULT if e.get('play')]
 PEREM_SLOT_LABELS = {e['file'][:-4]: e['event'].lstrip('▶').strip() for e in _SCHEDULE_DEFAULT if e.get('play')}
-# Громкость по кампусам — совпадает с их crontab (client1: 110, client2/cgtk: 115; гимн 100 — файл уже клиппингован, усиление >100 даёт хрип, 2026-12-23)
+# Громкость по кампусам — совпадает с их crontab (client1: 110, client2/cgtk: 115; гимн — 130 везде, по решению пользователя 2026-12-23)
 _PEREM_VOL = {
-    'client1': {'himn': 100, '_default': 110},
-    'client2':  {'himn': 100, '_default': 115},
-    'cgtk': {'himn': 100, '_default': 115},
+    'client1': {'himn': 130, '_default': 110},
+    'client2':  {'himn': 130, '_default': 115},
+    'cgtk': {'himn': 130, '_default': 115},
 }
 def _perem_vol(campus, slot):
     if slot == 'himn':
         # громкость гимна — своя у каждого кампуса, в его crontab (см. _himn_cron_vol)
         v = _himn_cron_vol(campus)
         return v if v is not None else _get_special_vol('himn')
-    d = _PEREM_VOL.get(campus, {'himn': 100, '_default': 115})
+    d = _PEREM_VOL.get(campus, {'himn': 130, '_default': 115})
     return d.get(slot, d['_default'])
 
 # ── Live crontab read/edit for perem quick-access panel ─────────────────────
@@ -3253,6 +3253,20 @@ def api_special_vol_set(kind):
 _HIMN_VOL_STEP = 10
 _HIMN_VOL_DEFAULT = 130
 
+def _himn_lines(lines):
+    """Строки гимна в crontab → [(idx, token_idx)]. Два формата:
+    `... campus-cron-media-notify.sh himn VOL` (громкость — последний токен) и
+    Simurq: `... campus-cron-himn-local.sh VOL DUR` (громкость — сразу после скрипта)."""
+    out = []
+    for i, line in enumerate(lines):
+        parts = line.rstrip().split(' ')
+        for j, tok in enumerate(parts):
+            if tok.endswith('campus-cron-media-notify.sh') and j + 2 < len(parts) and parts[j + 1] == 'himn':
+                out.append((i, len(parts) - 1)); break
+            if tok.endswith('campus-cron-himn-local.sh') and j + 1 < len(parts):
+                out.append((i, j + 1)); break
+    return out
+
 def _himn_cron_vol(campus):
     """Громкость гимна из crontab кампуса → int, или None если недоступно."""
     host, user = _machine_ssh(campus)
@@ -3262,16 +3276,17 @@ def _himn_cron_vol(campus):
     if not r.get('ok'):
         return None
     lines = (r.get('data') or '').split('\n')
-    si, _ei = _crontab_find_slot_lines(lines, 'himn')
-    if si is None:
-        return None
-    try:
-        return int(_crontab_parse_vol(lines[si]))
-    except ValueError:
-        return None
+    for i, t in _himn_lines(lines):
+        if lines[i].lstrip().startswith('#'):
+            continue
+        try:
+            return int(lines[i].rstrip().split(' ')[t])
+        except ValueError:
+            pass
+    return None
 
 def _set_himn_cron_vol(campus, vol):
-    """Пишет громкость гимна в crontab кампуса. → (ok, old, error)."""
+    """Пишет громкость гимна во ВСЕ строки гимна crontab кампуса. → (ok, old, error)."""
     vol = max(0, min(160, int(vol)))
     host, user = _machine_ssh(campus)
     if not host:
@@ -3280,18 +3295,22 @@ def _set_himn_cron_vol(campus, vol):
     if not r.get('ok'):
         return False, None, r.get('error') or 'нет связи'
     lines = (r.get('data') or '').split('\n')
-    si, _ei = _crontab_find_slot_lines(lines, 'himn')
-    if si is None:
+    found = _himn_lines(lines)
+    if not found:
         return False, None, 'гимна нет в crontab'
-    try:
-        old = int(_crontab_parse_vol(lines[si]))
-    except ValueError:
-        old = None
-    if old == vol:
+    old, changed = None, False
+    for i, t in found:
+        parts = lines[i].rstrip().split(' ')
+        try:
+            cur = int(parts[t])
+        except ValueError:
+            continue
+        if old is None and not lines[i].lstrip().startswith('#'):
+            old = cur
+        if cur != vol:
+            parts[t] = str(vol); lines[i] = ' '.join(parts); changed = True
+    if not changed:
         return True, old, None
-    parts = lines[si].rstrip().split(' ')
-    parts[-1] = str(vol)
-    lines[si] = ' '.join(parts)
     new_content = '\n'.join(lines)
     if not new_content.endswith('\n'):
         new_content += '\n'
