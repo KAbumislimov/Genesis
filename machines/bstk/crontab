@@ -6,5 +6,5 @@ HOME=/home/bstk
 TZ=Asia/Baku
 
 # Гимн: понедельник 08:00 по Баку (= 04:00 UTC), с 2026-09-21
-0 4 * * 1 MEDIA_ROOT=/home/bstk/Media LOG_FILE=/home/bstk/action.log /home/bstk/campus-cron-media-notify.sh himn 150
+0 4 * * 1 MEDIA_ROOT=/home/bstk/Media LOG_FILE=/home/bstk/action.log /home/bstk/campus-cron-media-notify.sh himn 100
 3 4 * * 1 /home/bstk/campus-cron-stop-notify.sh

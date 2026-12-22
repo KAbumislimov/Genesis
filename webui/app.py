@@ -1437,14 +1437,18 @@ _sched_lock = threading.Lock()
 # совпадают с тем, что реально стоит в кроне.
 PEREM_SLOTS = [e['file'][:-4] for e in _SCHEDULE_DEFAULT if e.get('play')]
 PEREM_SLOT_LABELS = {e['file'][:-4]: e['event'].lstrip('▶').strip() for e in _SCHEDULE_DEFAULT if e.get('play')}
-# Громкость по кампусам — совпадает с их crontab (client1: 110/160, client2/cgtk: 115/150)
+# Громкость по кампусам — совпадает с их crontab (client1: 110, client2/cgtk: 115; гимн 100 — файл уже клиппингован, усиление >100 даёт хрип, 2026-12-23)
 _PEREM_VOL = {
-    'client1': {'himn': 160, '_default': 110},
-    'client2':  {'himn': 150, '_default': 115},
-    'cgtk': {'himn': 150, '_default': 115},
+    'client1': {'himn': 100, '_default': 110},
+    'client2':  {'himn': 100, '_default': 115},
+    'cgtk': {'himn': 100, '_default': 115},
 }
 def _perem_vol(campus, slot):
-    d = _PEREM_VOL.get(campus, {'himn': 150, '_default': 115})
+    if slot == 'himn':
+        # громкость гимна — своя у каждого кампуса, в его crontab (см. _himn_cron_vol)
+        v = _himn_cron_vol(campus)
+        return v if v is not None else _get_special_vol('himn')
+    d = _PEREM_VOL.get(campus, {'himn': 100, '_default': 115})
     return d.get(slot, d['_default'])
 
 # ── Live crontab read/edit for perem quick-access panel ─────────────────────
@@ -3199,7 +3203,7 @@ MINUTA_FILE = os.path.join(os.environ.get('SPECIAL_SOUNDS_DIR', '/data/special_s
 # stored in `settings` (same key-value table silence_mode/wallpaper_default
 # already use), so a slider on the page actually persists and actually
 # takes effect on the very next play, not just a cosmetic UI value.
-_SPECIAL_VOL_DEFAULTS = {'himn': 100, 'minuta': MINUTA_VOL, 'alarm': 155}
+_SPECIAL_VOL_DEFAULTS = {'himn': 130, 'minuta': MINUTA_VOL, 'alarm': 155}
 _SPECIAL_VOL_KEYS = ('himn', 'minuta', 'alarm')
 
 def _get_special_vol(kind):
@@ -3239,6 +3243,137 @@ def api_special_vol_set(kind):
     val = _set_special_vol(kind, val)
     log_action(current_user.username, 'set_vol', kind, str(val))
     return jsonify({'ok': True, 'value': val})
+
+# ── Громкость гимна ПО КАМПУСАМ (2026-12-23) ───────────────────────────
+# У каждого кампуса своя громкость гимна, и хранится она ЛОКАЛЬНО на самой
+# машине — в строке `campus-cron-media-notify.sh himn N` её crontab. Поэтому
+# гимн по расписанию играет с нужной громкостью даже без связи с сервером/
+# интернетом. Панель (строка кампуса: − / +) и Telegram (/himn_up, /himn_down)
+# просто правят эту строку; ручная кнопка «Гимн» берёт значение оттуда же.
+_HIMN_VOL_STEP = 10
+_HIMN_VOL_DEFAULT = 130
+
+def _himn_cron_vol(campus):
+    """Громкость гимна из crontab кампуса → int, или None если недоступно."""
+    host, user = _machine_ssh(campus)
+    if not host:
+        return None
+    r = ssh_run_on(host, user, 'crontab -l 2>/dev/null', timeout=8)
+    if not r.get('ok'):
+        return None
+    lines = (r.get('data') or '').split('\n')
+    si, _ei = _crontab_find_slot_lines(lines, 'himn')
+    if si is None:
+        return None
+    try:
+        return int(_crontab_parse_vol(lines[si]))
+    except ValueError:
+        return None
+
+def _set_himn_cron_vol(campus, vol):
+    """Пишет громкость гимна в crontab кампуса. → (ok, old, error)."""
+    vol = max(0, min(160, int(vol)))
+    host, user = _machine_ssh(campus)
+    if not host:
+        return False, None, 'не подключен'
+    r = ssh_run_on(host, user, 'crontab -l 2>/dev/null', timeout=10)
+    if not r.get('ok'):
+        return False, None, r.get('error') or 'нет связи'
+    lines = (r.get('data') or '').split('\n')
+    si, _ei = _crontab_find_slot_lines(lines, 'himn')
+    if si is None:
+        return False, None, 'гимна нет в crontab'
+    try:
+        old = int(_crontab_parse_vol(lines[si]))
+    except ValueError:
+        old = None
+    if old == vol:
+        return True, old, None
+    parts = lines[si].rstrip().split(' ')
+    parts[-1] = str(vol)
+    lines[si] = ' '.join(parts)
+    new_content = '\n'.join(lines)
+    if not new_content.endswith('\n'):
+        new_content += '\n'
+    r2 = _crontab_push(host, user, new_content)
+    if not (r2.get('ok') and 'INSTALLED' in (r2.get('data') or '')):
+        return False, old, r2.get('error') or 'не удалось применить crontab'
+    try:
+        repo_path = os.path.join(os.path.dirname(__file__), '..', 'machines', campus, 'crontab')
+        if os.path.exists(repo_path):
+            with open(repo_path, 'w', encoding='utf-8') as f:
+                f.write(new_content)
+    except Exception:
+        pass
+    return True, old, None
+
+def _change_himn_vol(campus, action, value, who, source):
+    """action: up|down|set. → dict для JSON."""
+    cur = _himn_cron_vol(campus)
+    if cur is None:
+        return {'ok': False, 'error': f'{campus}: нет связи или гимна нет в crontab'}
+    if action == 'up':
+        new = cur + _HIMN_VOL_STEP
+    elif action == 'down':
+        new = cur - _HIMN_VOL_STEP
+    elif action == 'set':
+        try:
+            new = int(value)
+        except (TypeError, ValueError):
+            return {'ok': False, 'error': 'Некорректное значение'}
+    else:
+        return {'ok': False, 'error': 'Неизвестное действие'}
+    new = max(0, min(160, new))
+    ok, old, err = _set_himn_cron_vol(campus, new)
+    if not ok:
+        return {'ok': False, 'error': err}
+    if old != new:
+        label = _MINUTA_LABEL.get(campus, campus)
+        log_action(who, 'set_vol', campus, f'гимн {old}→{new} ({source})')
+        tg_notify(f'🔊 <b>Громкость гимна</b> — {label}: {old} → <b>{new}</b>\n'
+                  f'👤 {who} ({source})\n🕐 {_tg_fmt_time()}')
+    return {'ok': True, 'campus': campus, 'old': old, 'value': new}
+
+@app.route('/api/himn-vol')
+@login_required
+def api_himn_vol_all():
+    out = {}
+    def one(c):
+        out[c] = _himn_cron_vol(c)
+    ths = [threading.Thread(target=one, args=(_campus_key(m),), daemon=True) for m in music_machines()]
+    for t in ths: t.start()
+    for t in ths: t.join(timeout=12)
+    return jsonify({'ok': True, 'vols': out})
+
+@app.route('/api/himn-vol/<campus>', methods=['POST'])
+@login_required
+def api_himn_vol_set(campus):
+    if not has_perm('special_volume'):
+        return jsonify({'ok': False, 'error': 'Нет прав'})
+    if not _is_known_campus(campus):
+        return jsonify({'ok': False, 'error': 'Неизвестный кампус'}), 400
+    data = request.get_json(silent=True) or {}
+    return jsonify(_change_himn_vol(campus, data.get('action', 'set'), data.get('value'),
+                                    current_user.username, 'панель'))
+
+@app.route('/api/bot/himn-vol', methods=['POST'])
+def api_bot_himn_vol():
+    """Громкость гимна кампуса из Telegram-бота (секрет как у /api/stop-bot).
+    body: {token, campus, action: get|up|down|set, value?, username?}"""
+    data = request.get_json(silent=True) or {}
+    token = request.headers.get('X-Bot-Token') or data.get('token')
+    if not BOT_STOP_TOKEN or token != BOT_STOP_TOKEN:
+        return jsonify({'ok': False, 'error': 'forbidden'}), 403
+    campus = data.get('campus') or ''
+    if not _is_known_campus(campus):
+        return jsonify({'ok': False, 'error': 'Неизвестный кампус'}), 400
+    action = data.get('action') or 'get'
+    if action == 'get':
+        v = _himn_cron_vol(campus)
+        return jsonify({'ok': v is not None, 'campus': campus, 'value': v,
+                        'error': None if v is not None else 'нет связи'})
+    return jsonify(_change_himn_vol(campus, action, data.get('value'),
+                                    data.get('username') or 'telegram-bot', 'Telegram'))
 
 def _play_via_ipc(host, user, filepath, vol, loop=False):
     # `pause` is a sticky mpv property — it does NOT reset on loadfile, so if
@@ -3300,7 +3435,10 @@ def api_himn(campus):
     host, user = _machine_ssh(campus)
     if not host:
         return jsonify({'ok': False, 'error': f'{campus} не подключен'})
-    vol = _get_special_vol('himn')
+    # громкость — та же, что в расписании этого кампуса (его crontab)
+    vol = _himn_cron_vol(campus)
+    if vol is None:
+        vol = _get_special_vol('himn')
     filepath = _himn_path_for(campus)
     # Special actions (Гимн/Минута/Тревога/Zəfər) never bumped the play
     # generation before — a regular track click still "in flight" (slow

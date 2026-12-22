@@ -8,7 +8,7 @@ HOME=/home/client2
 59 7 * * 1-5 /home/client2/campus-cron-stop-notify.sh
 
 # Гимн (только понедельник)
-0 8 * * 1 MEDIA_ROOT=/home/client2/Media LOG_FILE=/home/client2/action.log /home/client2/campus-cron-media-notify.sh himn 150
+0 8 * * 1 MEDIA_ROOT=/home/client2/Media LOG_FILE=/home/client2/action.log /home/client2/campus-cron-media-notify.sh himn 100
 3 8 * * 1 /home/client2/campus-cron-stop-notify.sh
 
 # Перемены 1–9

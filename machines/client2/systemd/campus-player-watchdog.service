@@ -5,7 +5,10 @@ After=network.target
 [Service]
 Type=oneshot
 User=client2
-ExecStart=/bin/bash -c 'systemctl --user --machine=client2@ is-active campus-mpv || sudo -u client2 XDG_RUNTIME_DIR=/run/user/$(id -u client2) systemctl --user start campus-mpv'
+# User-сервис campus-mpv: нужен XDG_RUNTIME_DIR, иначе systemctl --user
+# падает с "Failed to connect to bus" (исправлено 2026-12-23).
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+ExecStart=/bin/bash -c 'systemctl --user is-active --quiet campus-mpv || systemctl --user start campus-mpv'
 
 [Install]
 WantedBy=multi-user.target

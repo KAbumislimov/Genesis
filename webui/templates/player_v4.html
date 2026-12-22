@@ -79,67 +79,165 @@
       {% include '_studio_campus_tools.html' %}
     </div>
 
-    <div class="c4-strips cpm-campus-strip">
+    <!-- 2026-12-23: каналы — строками (по одной на кампус), офлайн скрыты; в строке свои кнопки:
+         гимн этого кампуса, громкость гимна −/+ (хранится в crontab самой машины), стоп. -->
+    <style>
+    .c4 .c4-strips.c4-rows{ display:flex; flex-direction:column; grid-auto-flow:initial; gap:8px; overflow:visible; }
+    .c4 .c4-rows .strip{ flex-direction:row; flex-wrap:wrap; align-items:center; gap:12px; padding:10px 14px; }
+    .c4 .c4-rows .strip:hover{ transform:none; }
+    .c4 .c4-rows .strip[data-state="offline"]{ display:none; }
+    .c4 .c4-rows .cr-id{ display:flex; align-items:center; gap:8px; flex:none; }
+    .c4 .c4-rows .strip-ch{ margin:0; font-size:13px; }
+    .c4 .c4-rows .strip-plate{ min-height:38px; min-width:190px; flex:none; padding:4px 12px; }
+    .c4 .c4-rows .cs-status-badge{ display:none; }
+    .c4 .c4-rows .cr-lcd{ flex:1 1 220px; min-width:180px; }
+    .c4 .c4-rows .cr-lcd .tprog{ margin-top:6px; }
+    .c4 .c4-rows .cr-vol{ display:flex; align-items:center; gap:8px; flex:0 1 230px; }
+    .c4 .c4-rows .cr-vol > i{ color:var(--tx2); }
+    .c4 .c4-rows .vu{ flex-direction:row; width:auto; height:12px; padding:0; gap:2px; }
+    .c4 .c4-rows .vu i{ width:5px; }
+    .c4 .c4-rows .cpm-campus-vol{ writing-mode:horizontal-tb; direction:ltr; width:120px; height:22px; }
+    .c4 .c4-rows .cpm-campus-vol::-webkit-slider-runnable-track{ width:auto; height:6px; }
+    .c4 .c4-rows .cpm-campus-vol::-webkit-slider-thumb{ width:16px; height:24px; margin-left:0; margin-top:-9px; }
+    .c4 .c4-rows .cpm-campus-vol::-moz-range-track{ width:auto; height:6px; }
+    .c4 .c4-rows .cpm-campus-vol::-moz-range-thumb{ width:16px; height:24px; }
+    .c4 .c4-rows .cpm-campus-vol-val{ min-width:46px; font-size:14px; }
+    .c4 .c4-rows .cr-acts{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; flex-basis:100%; padding-top:8px; border-top:1px solid var(--line); }
+    .c4 .c4-rows .cr-btn.blue{ background:linear-gradient(180deg,#3d7bd9,#24508f); color:#fff; }
+    .c4 .c4-rows .cr-btn.slate{ background:linear-gradient(180deg,#5d6676,#3a414d); color:#fff; }
+    .c4 .c4-rows .cr-btn.yellow{ background:linear-gradient(180deg,#e8c840,#b08f12); color:#1a1400; }
+    .c4 .c4-rows .cr-btn.teal{ background:linear-gradient(180deg,#22b3a3,#137a6f); color:#fff; }
+    .c4 .c4-rows .cr-sp{ flex:1; }
+    .c4 .c4-rows .strip-sel{ height:36px; padding:0 12px; letter-spacing:.12em; }
+    .c4 .c4-rows .cr-btn{ height:36px; padding:0 12px; border-radius:7px; border:1px solid #000; cursor:pointer; display:inline-flex; align-items:center; gap:6px;
+      background:linear-gradient(180deg,#3d414b,#282b32); color:var(--tx); font:600 12px var(--f-display); letter-spacing:.06em; box-shadow:0 3px 0 #0d0e11; }
+    .c4 .c4-rows .cr-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 #0d0e11; }
+    .c4 .c4-rows .cr-btn.amber{ background:linear-gradient(180deg,#ffb000,#ff7a00); color:#1a1100; }
+    .c4 .c4-rows .cr-btn.red{ background:linear-gradient(180deg,#e2434d,#a5222b); color:#fff; }
+    .c4 .c4-rows .cr-hv{ display:inline-flex; align-items:center; gap:4px; height:36px; padding:0 4px 0 10px; border-radius:7px; background:#06070a; box-shadow:inset 0 0 0 1px #000, inset 0 0 0 2px #272a32; }
+    .c4 .c4-rows .cr-hv small{ color:var(--tx2); font:500 10px var(--f-display); letter-spacing:.1em; text-transform:uppercase; }
+    .c4 .c4-rows .cr-hv b{ min-width:44px; text-align:center; font:600 14px var(--f-mono); color:var(--a); }
+    .c4 .c4-rows .cr-hv button{ width:30px; height:28px; border-radius:6px; border:1px solid #000; background:linear-gradient(180deg,#3d414b,#282b32); color:var(--tx); font-weight:700; font-size:16px; cursor:pointer; }
+    .c4 .c4-rows .cr-hv button:disabled{ opacity:.4; cursor:wait; }
+    .c4 .c4-rows .terr, .c4 .c4-rows .cpm-campus-clienttime{ flex-basis:100%; }
+    @media (max-width:900px){ .c4 .c4-rows .strip-plate{ min-width:0; flex:1 1 100%; } }
+    </style>
+    <div class="c4-strips c4-rows cpm-campus-strip">
       {% for m in music_machines %}
       <article class="strip cpm-campus-row" data-tile id="wamp2-row-{{ m.key }}" data-key="{{ m.key }}" data-state="idle" style="--i:{{ loop.index0 }}">
-        <div class="strip-top">
+        <div class="cr-id strip-top">
           <span class="lamp"><i class="cpm-dot" id="live-{{ m.key }}" style="display:none">●</i><i class="cpm-dot off" id="stop-{{ m.key }}">●</i></span>
           <span class="cpm-conn" id="conn-{{ m.key }}"><i class="bi bi-wifi"></i></span>
           <span class="strip-ch">{{ '%02d'|format(loop.index) }}</span>
         </div>
+        <div class="strip-plate"><h4 class="cpm-campus-name">{{ m.name }}</h4></div>
         <span class="cs-status-badge online" id="status-badge-{{ m.key }}">Онлайн</span>
-        <div class="strip-lcd">
+        <div class="strip-lcd cr-lcd">
           <div class="strip-marq"><span class="cpm-campus-track" id="mini-name-{{ m.key }}">Не играет</span></div>
           <div class="strip-t"><span class="cpm-campus-time" id="wamp-pos-{{ m.key }}">0:00</span><i>/</i><span class="cpm-campus-time dim" id="wamp-dur-{{ m.key }}"></span></div>
+          <div class="cpm-campus-prog tprog" onclick="event.stopPropagation();_cpmSeek('{{ m.key }}',event,this)" title="Перемотка"><div class="cpm-campus-prog-fill tprog-fill" id="prog-fill-{{ m.key }}" style="width:0%"></div></div>
         </div>
-        <div class="strip-mid">
+        <div class="cr-vol strip-mid">
           <div class="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           {% if perms.vol %}
-          <div class="fader">
-            <input type="range" class="cpm-campus-vol" id="vol-{{ m.key }}" min="0" max="160" value="100" orient="vertical"
-                   oninput="wampCsVolInput('{{ m.key }}',this.value)"
-                   onchange="wampSetCampusVolume('{{ m.key }}',this.value)" title="Громкость {{ m.name }}">
-            <div class="scale"><span>160</span><span>120</span><span>80</span><span>40</span><span>0</span></div>
-          </div>
+          <input type="range" class="cpm-campus-vol" id="vol-{{ m.key }}" min="0" max="160" value="100"
+                 onclick="event.stopPropagation()"
+                 oninput="wampCsVolInput('{{ m.key }}',this.value)"
+                 onchange="wampSetCampusVolume('{{ m.key }}',this.value)" title="Громкость {{ m.name }}">
+          {% endif %}
+          <span class="strip-val"><span class="cpm-campus-vol-val" id="vol-val-{{ m.key }}">100</span></span>
+        </div>
+        <div class="cr-acts" onclick="event.stopPropagation()">
+          <button type="button" class="strip-sel rip" onclick="v3Select('{{ m.key }}')" title="Выбрать этот кампус активным">ВЫБОР</button>
+          {% if can('himn') %}
+          <button type="button" class="cr-btn amber" onclick="wampCampusPicked('himn','{{ m.key }}')" title="Включить гимн — {{ m.name }}"><i class="bi bi-star-fill"></i>Гимн</button>
+          {% endif %}
+          {% if can('special_volume') %}
+          <span class="cr-hv" data-hv="{{ m.key }}" title="Громкость гимна {{ m.name }} — для кнопки и расписания (хранится на самой машине)">
+            <small>Гимн</small>
+            <button type="button" onclick="crHimnVol('{{ m.key }}','down',this)" aria-label="Тише">−</button>
+            <b id="hv-{{ m.key }}">…</b>
+            <button type="button" onclick="crHimnVol('{{ m.key }}','up',this)" aria-label="Громче">+</button>
+          </span>
+          {% endif %}
+          {% if can('mic') %}
+          <button type="button" class="cr-btn blue" onclick="wampCampusPicked('mic','{{ m.key }}')" title="Микрофон — {{ m.name }}"><i class="bi bi-mic-fill"></i>Микрофон</button>
+          {% endif %}
+          {% if can('minuta') %}
+          <button type="button" class="cr-btn slate" onclick="wampCampusPicked('minuta','{{ m.key }}')" title="Минута тишины — {{ m.name }}"><i class="bi bi-bell-slash"></i>Минута</button>
+          {% endif %}
+          {% if can('special_events') %}
+          <button type="button" class="cr-btn yellow" onclick="wampCampusPicked('zefer','{{ m.key }}')" title="Zəfər Günü — {{ m.name }}"><i class="bi bi-award"></i>Zəfər</button>
+          <button type="button" class="cr-btn teal" onclick="wampCampusPicked('nmd','{{ m.key }}')" title="National Music Day — {{ m.name }}"><i class="bi bi-music-note-list"></i>NMD</button>
+          {% endif %}
+          {% if can('alarm') %}
+          <button type="button" class="cr-btn red" onclick="wampCampusPicked('alarm','{{ m.key }}')" title="Тревога — {{ m.name }} (звук выбирается ниже)"><i class="bi bi-exclamation-octagon-fill"></i>Тревога</button>
+          {% endif %}
+          {% if can('cron_pause') %}
+          <button type="button" class="cr-btn" onclick="wampCampusPicked('cron','{{ m.key }}')" title="Крон (расписание) — пауза/включить на {{ m.name }}"><i class="bi bi-alarm"></i>Крон</button>
+          {% endif %}
+          <span class="cr-sp"></span>
+          {% if can('stop') %}
+          <button type="button" class="cr-btn red" onclick="stopCampus('{{ m.key }}')" title="Стоп — {{ m.name }}"><i class="bi bi-stop-fill"></i>Стоп</button>
           {% endif %}
         </div>
-        <div class="strip-val"><span class="cpm-campus-vol-val" id="vol-val-{{ m.key }}">100</span></div>
-        <div class="cpm-campus-prog tprog" onclick="_cpmSeek('{{ m.key }}',event,this)" title="Перемотка"><div class="cpm-campus-prog-fill tprog-fill" id="prog-fill-{{ m.key }}" style="width:0%"></div></div>
-        <button type="button" class="strip-sel rip" onclick="v3Select('{{ m.key }}')" title="Выбрать этот кампус активным">ВЫБОР</button>
-        <div class="strip-plate"><h4 class="cpm-campus-name">{{ m.name }}</h4></div>
         <div class="cpm-campus-err terr" id="cs-err-{{ m.key }}" style="display:none"></div>
         <div class="cpm-campus-clienttime" id="client-time-{{ m.key }}" style="display:none;text-align:center;font-size:15px;font-weight:700;color:#5ec8ff;opacity:1;padding:3px 4px;letter-spacing:.5px;font-variant-numeric:tabular-nums"></div>
       </article>
       {% endfor %}
     </div>
+    {% if can('special_volume') %}
+    <script>
+    function _crHvPaint(k, v){
+      var b = document.getElementById('hv-' + k); if (!b) return;
+      b.textContent = (v === null || v === undefined) ? '—' : v + '%';
+      b.title = v > 100 ? 'Выше 100% — цифровое усиление, возможен хрип' : '';
+    }
+    function crHimnVol(k, action, btn){
+      var box = btn.closest('.cr-hv'), bs = box.querySelectorAll('button');
+      bs.forEach(function(x){ x.disabled = true; });
+      fetch('/api/himn-vol/' + k, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action: action})})
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          if (d.ok) { _crHvPaint(k, d.value); if (window.toast) toast('🔊 Гимн ' + (CAMPUS_LABELS[k] || k) + ': ' + d.value + '%'); }
+          else if (window.toast) toast('⚠️ ' + (d.error || 'ошибка')); else alert(d.error || 'ошибка');
+        })
+        .catch(function(){ if (window.toast) toast('⚠️ нет связи'); })
+        .finally(function(){ bs.forEach(function(x){ x.disabled = false; }); });
+    }
+    fetch('/api/himn-vol').then(function(r){ return r.json(); }).then(function(d){
+      if (d.ok) Object.keys(d.vols).forEach(function(k){ _crHvPaint(k, d.vols[k]); });
+    });
+    </script>
+    {% endif %}
   </section>
 
   <!-- ── Спецдействия ────────────────────────────────────── -->
   {% if can('himn') or can('mic') or can('minuta') or can('special_events') or can('alarm') or can('cron_pause') or can('schedule_toggle') %}
   <section class="sec rv" style="--d:2">
     <div class="sec-h">
-      <h3><i class="bi bi-broadcast-pin"></i>Слышно на весь кампус</h3>
-      <div class="sec-note">Кампус выбирается после нажатия</div>
+      <h3><i class="bi bi-broadcast-pin"></i>Сразу на всех кампусах</h3>
+      <div class="sec-note">Для одного кампуса — кнопки в его строке выше</div>
     </div>
     <div class="c4-pads">
       {% if can('himn') %}
-      <button class="pad amber cpm-pill rip" onclick="wampShowCampusPicker(event,'himn',this)"><i class="led"></i><i class="bi bi-star-fill"></i><b>Гимн</b></button>
+      <button class="pad amber cpm-pill rip" onclick="wampCampusPicked('himn','all')"><i class="led"></i><i class="bi bi-star-fill"></i><b>Гимн</b></button>
       {% endif %}
       {% if can('mic') %}
-      <button class="pad blue cpm-pill rip" onclick="wampShowCampusPicker(event,'mic',this)"><i class="led"></i><i class="bi bi-mic-fill"></i><b>Микрофон</b></button>
+      <button class="pad blue cpm-pill rip" onclick="wampCampusPicked('mic','all')"><i class="led"></i><i class="bi bi-mic-fill"></i><b>Микрофон</b></button>
       {% endif %}
       {% if can('minuta') %}
-      <button class="pad slate cpm-pill rip" onclick="wampShowCampusPicker(event,'minuta',this)"><i class="led"></i><i class="bi bi-bell-slash"></i><b>Минута тишины</b></button>
+      <button class="pad slate cpm-pill rip" onclick="wampCampusPicked('minuta','all')"><i class="led"></i><i class="bi bi-bell-slash"></i><b>Минута тишины</b></button>
       {% endif %}
       {% if can('special_events') %}
-      <button class="pad yellow cpm-pill rip" onclick="wampShowCampusPicker(event,'zefer',this)"><i class="led"></i><i class="bi bi-award"></i><b data-i18n="wamp.zefer_group">Zəfər Günü</b></button>
+      <button class="pad yellow cpm-pill rip" onclick="wampCampusPicked('zefer','all')"><i class="led"></i><i class="bi bi-award"></i><b data-i18n="wamp.zefer_group">Zəfər Günü</b></button>
       {% endif %}
       {% if can('special_events') %}
-      <button class="pad teal cpm-pill rip" onclick="wampShowCampusPicker(event,'nmd',this)" title="National Music Day — 18 sentyabr"><i class="led"></i><i class="bi bi-music-note-list"></i><b>National Music Day</b></button>
+      <button class="pad teal cpm-pill rip" onclick="wampCampusPicked('nmd','all')" title="National Music Day — 18 sentyabr"><i class="led"></i><i class="bi bi-music-note-list"></i><b>National Music Day</b></button>
       {% endif %}
       {% if can('alarm') %}
       <div class="pad-alarm">
-        <button class="pad danger cpm-pill danger rip" onclick="wampShowCampusPicker(event,'alarm',this)"><i class="led"></i><i class="bi bi-exclamation-octagon-fill"></i><b>Тревога</b></button>
+        <button class="pad danger cpm-pill danger rip" onclick="wampCampusPicked('alarm','all')"><i class="led"></i><i class="bi bi-exclamation-octagon-fill"></i><b>Тревога</b></button>
         <select id="alarmSoundSelect" class="sel cpm-alarm-select" aria-label="Звук тревоги"></select>
       </div>
       {% endif %}
