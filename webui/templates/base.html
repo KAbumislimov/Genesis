@@ -3436,5 +3436,6 @@ if ('serviceWorker' in navigator) {
 </script>
 {% endif %}
 {% if v3ui %}{% include '_v3_chrome_js.html' %}{% endif %}
+<script src="{{ url_for('static', filename='reveal.js') }}?v=2" defer></script>
 </body>
 </html>

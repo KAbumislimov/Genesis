@@ -1,0 +1,13 @@
+[Unit]
+Description=Campus audit → Telegram (кто/что/где/когда на сервере и машинах)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+User=kamran
+ExecStart=/usr/bin/python3 -I /home/kamran/projects/campus-infra/scripts/audit/campus-audit-notify.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

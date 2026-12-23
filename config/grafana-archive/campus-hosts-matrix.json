@@ -1,0 +1,2414 @@
+{
+ "meta": {
+  "type": "db",
+  "canSave": true,
+  "canEdit": true,
+  "canAdmin": true,
+  "canStar": true,
+  "canDelete": true,
+  "slug": "bb78ff4b-6119-5ceb-aabb-4399165bb1f6",
+  "url": "/d/campus-hosts-matrix/bb78ff4b-6119-5ceb-aabb-4399165bb1f6",
+  "expires": "0001-01-01T00:00:00Z",
+  "created": "2026-04-04T13:06:36Z",
+  "updated": "2026-10-11T06:03:15Z",
+  "updatedBy": "Anonymous",
+  "createdBy": "Anonymous",
+  "version": 12,
+  "hasAcl": false,
+  "isFolder": false,
+  "folderId": 1,
+  "folderUid": "cfdxzmcveq3uob",
+  "folderTitle": "Campus",
+  "folderUrl": "/dashboards/f/cfdxzmcveq3uob/campus",
+  "provisioned": true,
+  "provisionedExternalId": "campus-hosts-matrix.json",
+  "annotationsPermissions": {
+   "dashboard": {
+    "canAdd": true,
+    "canEdit": true,
+    "canDelete": true
+   },
+   "organization": {
+    "canAdd": true,
+    "canEdit": true,
+    "canDelete": true
+   }
+  }
+ },
+ "dashboard": {
+  "annotations": {
+   "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "id": 4,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+   {
+    "gridPos": {
+     "h": 3,
+     "w": 24,
+     "x": 0,
+     "y": 0
+    },
+    "id": 1,
+    "options": {
+     "content": "<div style=\"background:linear-gradient(135deg,#1E1260,#2D1B9E 60%,#4c3fcc);border-radius:12px;padding:16px 24px;display:flex;align-items:center;gap:16px;box-shadow:0 4px 20px rgba(45,27,158,.4)\"><div style=\"font-size:36px\">🏫</div><div><div style=\"color:#fff;font-size:18px;font-weight:700;letter-spacing:.04em\">the school organization — Мониторинг инфраструктуры</div><div style=\"color:rgba(255,255,255,.55);font-size:12px;margin-top:3px\">Метрики серверов и кампусов в реальном времени · Обновление каждые 30 сек</div></div><div style=\"margin-left:auto;text-align:right\"><div style=\"color:rgba(255,255,255,.4);font-size:10px;text-transform:uppercase;letter-spacing:.08em\">Хостов онлайн</div><div style=\"color:#73BF69;font-size:24px;font-weight:700\">5</div></div></div>",
+     "mode": "html"
+    },
+    "title": "",
+    "type": "text"
+   },
+   {
+    "gridPos": {
+     "h": 2,
+     "w": 24,
+     "x": 0,
+     "y": 3
+    },
+    "id": 2,
+    "options": {
+     "content": "## 10.10.4.120 — campus-server",
+     "mode": "markdown"
+    },
+    "title": "",
+    "type": "text"
+   },
+   {
+    "collapsed": false,
+    "gridPos": {
+     "h": 1,
+     "w": 24,
+     "x": 0,
+     "y": 5
+    },
+    "id": 100,
+    "panels": [],
+    "title": "🖥️  10.10.4.120 — campus-server",
+    "type": "row"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "custom": {},
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 70
+        },
+        {
+         "color": "#F2495C",
+         "value": 85
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 8,
+     "w": 8,
+     "x": 0,
+     "y": 6
+    },
+    "id": 101,
+    "options": {
+     "displayMode": "gradient",
+     "minVizHeight": 10,
+     "minVizWidth": 10,
+     "orientation": "vertical",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showUnfilled": true,
+     "text": {},
+     "valueMode": "color"
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"campus-server\"}[5m])) * 100)",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🔲 CPU %",
+    "type": "bargauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "custom": {},
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 75
+        },
+        {
+         "color": "#F2495C",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 8,
+     "w": 8,
+     "x": 8,
+     "y": 6
+    },
+    "id": 102,
+    "options": {
+     "displayMode": "gradient",
+     "minVizHeight": 10,
+     "minVizWidth": 10,
+     "orientation": "vertical",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showUnfilled": true,
+     "text": {},
+     "valueMode": "color"
+    },
+    "targets": [
+     {
+      "expr": "(1 - (node_memory_MemAvailable_bytes{instance=\"campus-server\"} / node_memory_MemTotal_bytes{instance=\"campus-server\"})) * 100",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🧠 RAM %",
+    "type": "bargauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 80
+        },
+        {
+         "color": "#F2495C",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 4,
+     "w": 8,
+     "x": 16,
+     "y": 6
+    },
+    "id": 103,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showThresholdLabels": false,
+     "showThresholdMarkers": true,
+     "text": {}
+    },
+    "targets": [
+     {
+      "expr": "100 - ((node_filesystem_avail_bytes{instance=\"campus-server\", mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"campus-server\", mountpoint=\"/\"})",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "💾 Диск /",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "noValue": "N/A",
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#ADE8F4",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 50
+        },
+        {
+         "color": "#F2495C",
+         "value": 70
+        }
+       ]
+      },
+      "unit": "celsius"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 4,
+     "w": 8,
+     "x": 16,
+     "y": 10
+    },
+    "id": 104,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showThresholdLabels": false,
+     "showThresholdMarkers": true,
+     "text": {}
+    },
+    "targets": [
+     {
+      "expr": "max(node_hwmon_temp_celsius{instance=\"campus-server\"})",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🌡️ Темп CPU",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "custom": {
+       "drawStyle": "line",
+       "fillOpacity": 14,
+       "gradientMode": "opacity",
+       "lineInterpolation": "smooth",
+       "lineWidth": 2,
+       "showPoints": "never",
+       "spanNulls": true
+      },
+      "mappings": [],
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "green",
+         "value": null
+        },
+        {
+         "color": "orange",
+         "value": 70
+        },
+        {
+         "color": "red",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 7,
+     "w": 24,
+     "x": 0,
+     "y": 14
+    },
+    "id": 105,
+    "options": {
+     "legend": {
+      "displayMode": "list",
+      "placement": "bottom"
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"campus-server\"}[5m])) * 100)",
+      "legendFormat": "CPU %",
+      "refId": "A"
+     },
+     {
+      "expr": "(1 - (node_memory_MemAvailable_bytes{instance=\"campus-server\"} / node_memory_MemTotal_bytes{instance=\"campus-server\"})) * 100",
+      "legendFormat": "RAM %",
+      "refId": "B"
+     },
+     {
+      "expr": "100 - ((node_filesystem_avail_bytes{instance=\"campus-server\", mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"campus-server\", mountpoint=\"/\"})",
+      "legendFormat": "Disk %",
+      "refId": "C"
+     }
+    ],
+    "title": "campus-server — CPU / RAM / Disk (%)",
+    "type": "timeseries"
+   },
+   {
+    "collapsed": false,
+    "gridPos": {
+     "h": 1,
+     "w": 24,
+     "x": 0,
+     "y": 22
+    },
+    "id": 106,
+    "panels": [],
+    "title": "🏫  10.20.0.41 — client1",
+    "type": "row"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "custom": {},
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 70
+        },
+        {
+         "color": "#F2495C",
+         "value": 85
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 8,
+     "w": 8,
+     "x": 0,
+     "y": 23
+    },
+    "id": 107,
+    "options": {
+     "displayMode": "gradient",
+     "minVizHeight": 10,
+     "minVizWidth": 10,
+     "orientation": "vertical",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showUnfilled": true,
+     "text": {},
+     "valueMode": "color"
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"client1\"}[5m])) * 100)",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🔲 CPU %",
+    "type": "bargauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "custom": {},
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 75
+        },
+        {
+         "color": "#F2495C",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 8,
+     "w": 8,
+     "x": 8,
+     "y": 23
+    },
+    "id": 108,
+    "options": {
+     "displayMode": "gradient",
+     "minVizHeight": 10,
+     "minVizWidth": 10,
+     "orientation": "vertical",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showUnfilled": true,
+     "text": {},
+     "valueMode": "color"
+    },
+    "targets": [
+     {
+      "expr": "(1 - (node_memory_MemAvailable_bytes{instance=\"client1\"} / node_memory_MemTotal_bytes{instance=\"client1\"})) * 100",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🧠 RAM %",
+    "type": "bargauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 80
+        },
+        {
+         "color": "#F2495C",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 4,
+     "w": 8,
+     "x": 16,
+     "y": 23
+    },
+    "id": 109,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showThresholdLabels": false,
+     "showThresholdMarkers": true,
+     "text": {}
+    },
+    "targets": [
+     {
+      "expr": "100 - ((node_filesystem_avail_bytes{instance=\"client1\", mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"client1\", mountpoint=\"/\"})",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "💾 Диск /",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "noValue": "N/A",
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#ADE8F4",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 50
+        },
+        {
+         "color": "#F2495C",
+         "value": 70
+        }
+       ]
+      },
+      "unit": "celsius"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 4,
+     "w": 8,
+     "x": 16,
+     "y": 27
+    },
+    "id": 110,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showThresholdLabels": false,
+     "showThresholdMarkers": true,
+     "text": {}
+    },
+    "targets": [
+     {
+      "expr": "max(node_hwmon_temp_celsius{instance=\"client1\"})",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🌡️ Темп CPU",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "custom": {
+       "drawStyle": "line",
+       "fillOpacity": 14,
+       "gradientMode": "opacity",
+       "lineInterpolation": "smooth",
+       "lineWidth": 2,
+       "showPoints": "never",
+       "spanNulls": true
+      },
+      "mappings": [],
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "green",
+         "value": null
+        },
+        {
+         "color": "orange",
+         "value": 70
+        },
+        {
+         "color": "red",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 7,
+     "w": 24,
+     "x": 0,
+     "y": 31
+    },
+    "id": 111,
+    "options": {
+     "legend": {
+      "displayMode": "list",
+      "placement": "bottom"
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"client1\"}[5m])) * 100)",
+      "legendFormat": "CPU %",
+      "refId": "A"
+     },
+     {
+      "expr": "(1 - (node_memory_MemAvailable_bytes{instance=\"client1\"} / node_memory_MemTotal_bytes{instance=\"client1\"})) * 100",
+      "legendFormat": "RAM %",
+      "refId": "B"
+     },
+     {
+      "expr": "100 - ((node_filesystem_avail_bytes{instance=\"client1\", mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"client1\", mountpoint=\"/\"})",
+      "legendFormat": "Disk %",
+      "refId": "C"
+     }
+    ],
+    "title": "client1 — CPU / RAM / Disk (%)",
+    "type": "timeseries"
+   },
+   {
+    "collapsed": false,
+    "gridPos": {
+     "h": 1,
+     "w": 24,
+     "x": 0,
+     "y": 39
+    },
+    "id": 130,
+    "panels": [],
+    "title": "🏫  10.50.0.41 — cgtk (CityGarden)",
+    "type": "row"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "custom": {},
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 70
+        },
+        {
+         "color": "#F2495C",
+         "value": 85
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 8,
+     "w": 8,
+     "x": 0,
+     "y": 40
+    },
+    "id": 131,
+    "options": {
+     "displayMode": "gradient",
+     "minVizHeight": 10,
+     "minVizWidth": 10,
+     "orientation": "vertical",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showUnfilled": true,
+     "text": {},
+     "valueMode": "color"
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"cgtk\"}[5m])) * 100)",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🔲 CPU %",
+    "type": "bargauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "custom": {},
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 75
+        },
+        {
+         "color": "#F2495C",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 8,
+     "w": 8,
+     "x": 8,
+     "y": 40
+    },
+    "id": 132,
+    "options": {
+     "displayMode": "gradient",
+     "minVizHeight": 10,
+     "minVizWidth": 10,
+     "orientation": "vertical",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showUnfilled": true,
+     "text": {},
+     "valueMode": "color"
+    },
+    "targets": [
+     {
+      "expr": "(1 - (node_memory_MemAvailable_bytes{instance=\"cgtk\"} / node_memory_MemTotal_bytes{instance=\"cgtk\"})) * 100",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🧠 RAM %",
+    "type": "bargauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 80
+        },
+        {
+         "color": "#F2495C",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 4,
+     "w": 8,
+     "x": 16,
+     "y": 40
+    },
+    "id": 133,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showThresholdLabels": false,
+     "showThresholdMarkers": true,
+     "text": {}
+    },
+    "targets": [
+     {
+      "expr": "100 - ((node_filesystem_avail_bytes{instance=\"cgtk\", mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"cgtk\", mountpoint=\"/\"})",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "💾 Диск /",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "noValue": "N/A",
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#ADE8F4",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 50
+        },
+        {
+         "color": "#F2495C",
+         "value": 70
+        }
+       ]
+      },
+      "unit": "celsius"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 4,
+     "w": 8,
+     "x": 16,
+     "y": 44
+    },
+    "id": 134,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showThresholdLabels": false,
+     "showThresholdMarkers": true,
+     "text": {}
+    },
+    "targets": [
+     {
+      "expr": "max(node_hwmon_temp_celsius{instance=\"cgtk\"})",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🌡️ Темп CPU",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "custom": {
+       "drawStyle": "line",
+       "fillOpacity": 14,
+       "gradientMode": "opacity",
+       "lineInterpolation": "smooth",
+       "lineWidth": 2,
+       "showPoints": "never",
+       "spanNulls": true
+      },
+      "mappings": [],
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "green",
+         "value": null
+        },
+        {
+         "color": "orange",
+         "value": 70
+        },
+        {
+         "color": "red",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 7,
+     "w": 24,
+     "x": 0,
+     "y": 48
+    },
+    "id": 135,
+    "options": {
+     "legend": {
+      "displayMode": "list",
+      "placement": "bottom"
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"cgtk\"}[5m])) * 100)",
+      "legendFormat": "CPU %",
+      "refId": "A"
+     },
+     {
+      "expr": "(1 - (node_memory_MemAvailable_bytes{instance=\"cgtk\"} / node_memory_MemTotal_bytes{instance=\"cgtk\"})) * 100",
+      "legendFormat": "RAM %",
+      "refId": "B"
+     },
+     {
+      "expr": "100 - ((node_filesystem_avail_bytes{instance=\"cgtk\", mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"cgtk\", mountpoint=\"/\"})",
+      "legendFormat": "Disk %",
+      "refId": "C"
+     }
+    ],
+    "title": "cgtk (CityGarden) — CPU / RAM / Disk (%)",
+    "type": "timeseries"
+   },
+   {
+    "collapsed": false,
+    "gridPos": {
+     "h": 1,
+     "w": 24,
+     "x": 0,
+     "y": 56
+    },
+    "id": 140,
+    "panels": [],
+    "title": "🏫  10.205.16.12 — ubuntu (Simurq Park Yasamal)",
+    "type": "row"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "custom": {},
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 70
+        },
+        {
+         "color": "#F2495C",
+         "value": 85
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 8,
+     "w": 8,
+     "x": 0,
+     "y": 57
+    },
+    "id": 141,
+    "options": {
+     "displayMode": "gradient",
+     "minVizHeight": 10,
+     "minVizWidth": 10,
+     "orientation": "vertical",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showUnfilled": true,
+     "text": {},
+     "valueMode": "color"
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"ubuntu\"}[5m])) * 100)",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🔲 CPU %",
+    "type": "bargauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "custom": {},
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 75
+        },
+        {
+         "color": "#F2495C",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 8,
+     "w": 8,
+     "x": 8,
+     "y": 57
+    },
+    "id": 142,
+    "options": {
+     "displayMode": "gradient",
+     "minVizHeight": 10,
+     "minVizWidth": 10,
+     "orientation": "vertical",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showUnfilled": true,
+     "text": {},
+     "valueMode": "color"
+    },
+    "targets": [
+     {
+      "expr": "(1 - (node_memory_MemAvailable_bytes{instance=\"ubuntu\"} / node_memory_MemTotal_bytes{instance=\"ubuntu\"})) * 100",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🧠 RAM %",
+    "type": "bargauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 80
+        },
+        {
+         "color": "#F2495C",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 4,
+     "w": 8,
+     "x": 16,
+     "y": 57
+    },
+    "id": 143,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showThresholdLabels": false,
+     "showThresholdMarkers": true,
+     "text": {}
+    },
+    "targets": [
+     {
+      "expr": "100 - ((node_filesystem_avail_bytes{instance=\"ubuntu\", mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"ubuntu\", mountpoint=\"/\"})",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "💾 Диск /",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "noValue": "N/A",
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#ADE8F4",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 50
+        },
+        {
+         "color": "#F2495C",
+         "value": 70
+        }
+       ]
+      },
+      "unit": "celsius"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 4,
+     "w": 8,
+     "x": 16,
+     "y": 61
+    },
+    "id": 144,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showThresholdLabels": false,
+     "showThresholdMarkers": true,
+     "text": {}
+    },
+    "targets": [
+     {
+      "expr": "max(node_hwmon_temp_celsius{instance=\"ubuntu\"})",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🌡️ Темп CPU",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "custom": {
+       "drawStyle": "line",
+       "fillOpacity": 14,
+       "gradientMode": "opacity",
+       "lineInterpolation": "smooth",
+       "lineWidth": 2,
+       "showPoints": "never",
+       "spanNulls": true
+      },
+      "mappings": [],
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "green",
+         "value": null
+        },
+        {
+         "color": "orange",
+         "value": 70
+        },
+        {
+         "color": "red",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 7,
+     "w": 24,
+     "x": 0,
+     "y": 65
+    },
+    "id": 145,
+    "options": {
+     "legend": {
+      "displayMode": "list",
+      "placement": "bottom"
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"ubuntu\"}[5m])) * 100)",
+      "legendFormat": "CPU %",
+      "refId": "A"
+     },
+     {
+      "expr": "(1 - (node_memory_MemAvailable_bytes{instance=\"ubuntu\"} / node_memory_MemTotal_bytes{instance=\"ubuntu\"})) * 100",
+      "legendFormat": "RAM %",
+      "refId": "B"
+     },
+     {
+      "expr": "100 - ((node_filesystem_avail_bytes{instance=\"ubuntu\", mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"ubuntu\", mountpoint=\"/\"})",
+      "legendFormat": "Disk %",
+      "refId": "C"
+     }
+    ],
+    "title": "ubuntu (Simurq Park Yasamal) — CPU / RAM / Disk (%)",
+    "type": "timeseries"
+   },
+   {
+    "collapsed": false,
+    "gridPos": {
+     "h": 1,
+     "w": 24,
+     "x": 0,
+     "y": 73
+    },
+    "id": 118,
+    "panels": [],
+    "title": "🗄️  10.20.1.106 — Proxmox",
+    "type": "row"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "custom": {},
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 70
+        },
+        {
+         "color": "#F2495C",
+         "value": 85
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 8,
+     "w": 8,
+     "x": 0,
+     "y": 74
+    },
+    "id": 119,
+    "options": {
+     "displayMode": "gradient",
+     "minVizHeight": 10,
+     "minVizWidth": 10,
+     "orientation": "vertical",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showUnfilled": true,
+     "text": {},
+     "valueMode": "color"
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"proxmox\"}[5m])) * 100)",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🔲 CPU %",
+    "type": "bargauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "custom": {},
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 75
+        },
+        {
+         "color": "#F2495C",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 8,
+     "w": 8,
+     "x": 8,
+     "y": 74
+    },
+    "id": 120,
+    "options": {
+     "displayMode": "gradient",
+     "minVizHeight": 10,
+     "minVizWidth": 10,
+     "orientation": "vertical",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showUnfilled": true,
+     "text": {},
+     "valueMode": "color"
+    },
+    "targets": [
+     {
+      "expr": "(1 - (node_memory_MemAvailable_bytes{instance=\"proxmox\"} / node_memory_MemTotal_bytes{instance=\"proxmox\"})) * 100",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🧠 RAM %",
+    "type": "bargauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 80
+        },
+        {
+         "color": "#F2495C",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 4,
+     "w": 8,
+     "x": 16,
+     "y": 74
+    },
+    "id": 121,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showThresholdLabels": false,
+     "showThresholdMarkers": true,
+     "text": {}
+    },
+    "targets": [
+     {
+      "expr": "100 - ((node_filesystem_avail_bytes{instance=\"proxmox\", mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"proxmox\", mountpoint=\"/\"})",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "💾 Диск /",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "noValue": "N/A",
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#ADE8F4",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 50
+        },
+        {
+         "color": "#F2495C",
+         "value": 70
+        }
+       ]
+      },
+      "unit": "celsius"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 4,
+     "w": 8,
+     "x": 16,
+     "y": 78
+    },
+    "id": 122,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showThresholdLabels": false,
+     "showThresholdMarkers": true,
+     "text": {}
+    },
+    "targets": [
+     {
+      "expr": "max(node_hwmon_temp_celsius{instance=\"proxmox\"})",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🌡️ Темп CPU",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "custom": {
+       "drawStyle": "line",
+       "fillOpacity": 14,
+       "gradientMode": "opacity",
+       "lineInterpolation": "smooth",
+       "lineWidth": 2,
+       "showPoints": "never",
+       "spanNulls": true
+      },
+      "mappings": [],
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "green",
+         "value": null
+        },
+        {
+         "color": "orange",
+         "value": 70
+        },
+        {
+         "color": "red",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 7,
+     "w": 24,
+     "x": 0,
+     "y": 82
+    },
+    "id": 123,
+    "options": {
+     "legend": {
+      "displayMode": "list",
+      "placement": "bottom"
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"proxmox\"}[5m])) * 100)",
+      "legendFormat": "CPU %",
+      "refId": "A"
+     },
+     {
+      "expr": "(1 - (node_memory_MemAvailable_bytes{instance=\"proxmox\"} / node_memory_MemTotal_bytes{instance=\"proxmox\"})) * 100",
+      "legendFormat": "RAM %",
+      "refId": "B"
+     },
+     {
+      "expr": "100 - ((node_filesystem_avail_bytes{instance=\"proxmox\", mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"proxmox\", mountpoint=\"/\"})",
+      "legendFormat": "Disk %",
+      "refId": "C"
+     }
+    ],
+    "title": "Proxmox — CPU / RAM / Disk (%)",
+    "type": "timeseries"
+   },
+   {
+    "collapsed": false,
+    "gridPos": {
+     "h": 1,
+     "w": 24,
+     "x": 0,
+     "y": 90
+    },
+    "id": 124,
+    "panels": [],
+    "title": "📊  Сводка по всем хостам",
+    "type": "row"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "custom": {
+       "drawStyle": "line",
+       "fillOpacity": 14,
+       "gradientMode": "opacity",
+       "lineInterpolation": "smooth",
+       "lineWidth": 2,
+       "showPoints": "never",
+       "spanNulls": true
+      },
+      "mappings": [],
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "green",
+         "value": null
+        },
+        {
+         "color": "orange",
+         "value": 70
+        },
+        {
+         "color": "red",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 8,
+     "w": 24,
+     "x": 0,
+     "y": 91
+    },
+    "id": 125,
+    "options": {
+     "legend": {
+      "displayMode": "list",
+      "placement": "bottom"
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"campus-server\"}[5m])) * 100)",
+      "legendFormat": "campus-server",
+      "refId": "A"
+     },
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"client1\"}[5m])) * 100)",
+      "legendFormat": "client1",
+      "refId": "B"
+     },
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"proxmox\"}[5m])) * 100)",
+      "legendFormat": "proxmox",
+      "refId": "D"
+     },
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"cgtk\"}[5m])) * 100)",
+      "legendFormat": "cgtk",
+      "refId": "B"
+     },
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"ubuntu\"}[5m])) * 100)",
+      "legendFormat": "ubuntu",
+      "refId": "B"
+     }
+    ],
+    "title": "CPU % — все хосты",
+    "type": "timeseries"
+   },
+   {
+    "collapsed": false,
+    "gridPos": {
+     "h": 1,
+     "w": 24,
+     "x": 0,
+     "y": 102
+    },
+    "id": 200,
+    "panels": [],
+    "repeat": "nodename",
+    "repeatDirection": "v",
+    "title": "🆕 $nodename",
+    "type": "row"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "custom": {},
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 70
+        },
+        {
+         "color": "#F2495C",
+         "value": 85
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 8,
+     "w": 8,
+     "x": 0,
+     "y": 103
+    },
+    "id": 201,
+    "options": {
+     "displayMode": "gradient",
+     "minVizHeight": 10,
+     "minVizWidth": 10,
+     "orientation": "vertical",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showUnfilled": true,
+     "text": {},
+     "valueMode": "color"
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"$nodename\"}[5m])) * 100)",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🔲 CPU %",
+    "type": "bargauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "custom": {},
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 75
+        },
+        {
+         "color": "#F2495C",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 8,
+     "w": 8,
+     "x": 8,
+     "y": 103
+    },
+    "id": 202,
+    "options": {
+     "displayMode": "gradient",
+     "minVizHeight": 10,
+     "minVizWidth": 10,
+     "orientation": "vertical",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showUnfilled": true,
+     "text": {},
+     "valueMode": "color"
+    },
+    "targets": [
+     {
+      "expr": "(1 - (node_memory_MemAvailable_bytes{instance=\"$nodename\"} / node_memory_MemTotal_bytes{instance=\"$nodename\"})) * 100",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🧠 RAM %",
+    "type": "bargauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#73BF69",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 80
+        },
+        {
+         "color": "#F2495C",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 4,
+     "w": 8,
+     "x": 16,
+     "y": 103
+    },
+    "id": 203,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showThresholdLabels": false,
+     "showThresholdMarkers": true,
+     "text": {}
+    },
+    "targets": [
+     {
+      "expr": "100 - ((node_filesystem_avail_bytes{instance=\"$nodename\", mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"$nodename\", mountpoint=\"/\"})",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "💾 Диск /",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "decimals": 1,
+      "mappings": [],
+      "max": 100,
+      "min": 0,
+      "noValue": "N/A",
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "#ADE8F4",
+         "value": null
+        },
+        {
+         "color": "#FADE2A",
+         "value": 50
+        },
+        {
+         "color": "#F2495C",
+         "value": 70
+        }
+       ]
+      },
+      "unit": "celsius"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 4,
+     "w": 8,
+     "x": 16,
+     "y": 107
+    },
+    "id": 204,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "showThresholdLabels": false,
+     "showThresholdMarkers": true,
+     "text": {}
+    },
+    "targets": [
+     {
+      "expr": "max(node_hwmon_temp_celsius{instance=\"$nodename\"})",
+      "instant": true,
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "🌡️ Темп CPU",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "custom": {
+       "drawStyle": "line",
+       "fillOpacity": 14,
+       "gradientMode": "opacity",
+       "lineInterpolation": "smooth",
+       "lineWidth": 2,
+       "showPoints": "never",
+       "spanNulls": true
+      },
+      "mappings": [],
+      "min": 0,
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "green",
+         "value": null
+        },
+        {
+         "color": "orange",
+         "value": 70
+        },
+        {
+         "color": "red",
+         "value": 90
+        }
+       ]
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 7,
+     "w": 24,
+     "x": 0,
+     "y": 111
+    },
+    "id": 205,
+    "options": {
+     "legend": {
+      "displayMode": "list",
+      "placement": "bottom"
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"$nodename\"}[5m])) * 100)",
+      "legendFormat": "CPU %",
+      "refId": "A"
+     },
+     {
+      "expr": "(1 - (node_memory_MemAvailable_bytes{instance=\"$nodename\"} / node_memory_MemTotal_bytes{instance=\"$nodename\"})) * 100",
+      "legendFormat": "RAM %",
+      "refId": "B"
+     },
+     {
+      "expr": "100 - ((node_filesystem_avail_bytes{instance=\"$nodename\", mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"$nodename\", mountpoint=\"/\"})",
+      "legendFormat": "Disk %",
+      "refId": "C"
+     }
+    ],
+    "title": "$nodename — CPU / RAM / Disk (%)",
+    "type": "timeseries"
+   }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+   "campus",
+   "metrics"
+  ],
+  "templating": {
+   "list": [
+    {
+     "current": {},
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "includeAll": false,
+     "label": "New campus",
+     "multi": false,
+     "name": "nodename",
+     "query": {
+      "query": "label_values(up{job=\"node\"}, instance)",
+      "refId": "nodename-variable"
+     },
+     "refresh": 2,
+     "regex": "/^(?!campus-server$|client1$|cgtk$|ubuntu$|proxmox$|client2$).*/",
+     "sort": 1,
+     "type": "query"
+    }
+   ]
+  },
+  "time": {
+   "from": "now-6h",
+   "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Campus — матрица хостов (CPU, RAM, диск, температура)",
+  "uid": "campus-hosts-matrix",
+  "version": 12,
+  "weekStart": ""
+ }
+}

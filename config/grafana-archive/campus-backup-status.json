@@ -1,0 +1,283 @@
+{
+ "meta": {
+  "type": "db",
+  "canSave": true,
+  "canEdit": true,
+  "canAdmin": true,
+  "canStar": true,
+  "canDelete": true,
+  "slug": "campus-e28094-bjekapy",
+  "url": "/d/campus-backup-status/campus-e28094-bjekapy",
+  "expires": "0001-01-01T00:00:00Z",
+  "created": "2026-07-10T16:01:32Z",
+  "updated": "2026-07-10T16:01:32Z",
+  "updatedBy": "Anonymous",
+  "createdBy": "Anonymous",
+  "version": 1,
+  "hasAcl": false,
+  "isFolder": false,
+  "folderId": 1,
+  "folderUid": "cfdxzmcveq3uob",
+  "folderTitle": "Campus",
+  "folderUrl": "/dashboards/f/cfdxzmcveq3uob/campus",
+  "provisioned": true,
+  "provisionedExternalId": "campus-backup-status.json",
+  "annotationsPermissions": {
+   "dashboard": {
+    "canAdd": true,
+    "canEdit": true,
+    "canDelete": true
+   },
+   "organization": {
+    "canAdd": true,
+    "canEdit": true,
+    "canDelete": true
+   }
+  }
+ },
+ "dashboard": {
+  "annotations": {
+   "list": []
+  },
+  "graphTooltip": 1,
+  "id": 5,
+  "panels": [
+   {
+    "gridPos": {
+     "h": 3,
+     "w": 24,
+     "x": 0,
+     "y": 0
+    },
+    "id": 1,
+    "options": {
+     "content": "<div style=\"background:linear-gradient(135deg,#1a3a1a 0%,#1e5c1e 60%,#2d7a2d 100%);border-radius:12px;padding:18px 28px;display:flex;align-items:center;gap:20px;box-shadow:0 4px 20px rgba(0,80,0,.4)\"><div style=\"font-size:42px;line-height:1\">💾</div><div><div style=\"color:#fff;font-size:20px;font-weight:700;letter-spacing:.04em\">Campus Backup Monitor</div><div style=\"color:rgba(255,255,255,.55);font-size:13px;margin-top:4px\">Еженедельные резервные копии всех машин → Proxmox (10.20.1.106)</div></div><div style=\"margin-left:auto;text-align:right\"><div style=\"color:rgba(255,255,255,.4);font-size:11px;text-transform:uppercase;letter-spacing:.08em\">Расписание</div><div style=\"color:#73BF69;font-size:18px;font-weight:700\">ВС 02:00</div></div></div>",
+     "mode": "html"
+    },
+    "title": "",
+    "type": "text"
+   },
+   {
+    "datasource": {
+     "type": "loki",
+     "uid": "loki"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "displayName": "Успешных",
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "red",
+         "value": null
+        },
+        {
+         "color": "yellow",
+         "value": 1
+        },
+        {
+         "color": "green",
+         "value": 3
+        }
+       ]
+      },
+      "unit": "short"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 4,
+     "w": 6,
+     "x": 0,
+     "y": 3
+    },
+    "id": 2,
+    "options": {
+     "colorMode": "background",
+     "graphMode": "none",
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "sum"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "textMode": "auto"
+    },
+    "targets": [
+     {
+      "datasource": {
+       "type": "loki",
+       "uid": "loki"
+      },
+      "expr": "count_over_time({job=\"backup\"} |= \"BACKUP DONE\" [30d])",
+      "instant": true,
+      "legendFormat": "",
+      "queryType": "range",
+      "refId": "A"
+     }
+    ],
+    "title": "✅ Успешных за 30 дней",
+    "type": "stat"
+   },
+   {
+    "datasource": {
+     "type": "loki",
+     "uid": "loki"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "thresholds"
+      },
+      "displayName": "Ошибок",
+      "thresholds": {
+       "mode": "absolute",
+       "steps": [
+        {
+         "color": "green",
+         "value": null
+        },
+        {
+         "color": "yellow",
+         "value": 1
+        },
+        {
+         "color": "red",
+         "value": 3
+        }
+       ]
+      },
+      "unit": "short"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 4,
+     "w": 6,
+     "x": 6,
+     "y": 3
+    },
+    "id": 3,
+    "options": {
+     "colorMode": "background",
+     "graphMode": "none",
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "sum"
+      ],
+      "fields": "",
+      "values": false
+     },
+     "textMode": "auto"
+    },
+    "targets": [
+     {
+      "datasource": {
+       "type": "loki",
+       "uid": "loki"
+      },
+      "expr": "count_over_time({job=\"backup\"} |= \"ОШИБКА\" [30d])",
+      "instant": true,
+      "legendFormat": "",
+      "queryType": "range",
+      "refId": "A"
+     }
+    ],
+    "title": "❌ Ошибок за 30 дней",
+    "type": "stat"
+   },
+   {
+    "datasource": {
+     "type": "loki",
+     "uid": "loki"
+    },
+    "gridPos": {
+     "h": 4,
+     "w": 12,
+     "x": 12,
+     "y": 3
+    },
+    "id": 4,
+    "options": {
+     "dedupStrategy": "none",
+     "enableLogDetails": false,
+     "showCommonLabels": false,
+     "showLabels": false,
+     "showTime": true,
+     "sortOrder": "Descending",
+     "wrapLogMessage": false
+    },
+    "targets": [
+     {
+      "datasource": {
+       "type": "loki",
+       "uid": "loki"
+      },
+      "expr": "{job=\"backup\"} |~ \"(BACKUP START|BACKUP DONE|ОШИБКА)\"",
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "📋 Последний бэкап — только итог",
+    "type": "logs"
+   },
+   {
+    "datasource": {
+     "type": "loki",
+     "uid": "loki"
+    },
+    "gridPos": {
+     "h": 16,
+     "w": 24,
+     "x": 0,
+     "y": 7
+    },
+    "id": 5,
+    "options": {
+     "dedupStrategy": "none",
+     "enableLogDetails": true,
+     "showCommonLabels": false,
+     "showLabels": false,
+     "showTime": true,
+     "sortOrder": "Descending",
+     "wrapLogMessage": true
+    },
+    "targets": [
+     {
+      "datasource": {
+       "type": "loki",
+       "uid": "loki"
+      },
+      "expr": "{job=\"backup\"}",
+      "legendFormat": "",
+      "refId": "A"
+     }
+    ],
+    "title": "📜 Полный лог бэкапов",
+    "type": "logs"
+   }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 36,
+  "style": "dark",
+  "tags": [
+   "campus",
+   "backup"
+  ],
+  "time": {
+   "from": "now-7d",
+   "to": "now"
+  },
+  "timezone": "browser",
+  "title": "Campus — Бэкапы",
+  "uid": "campus-backup-status",
+  "version": 1
+ }
+}

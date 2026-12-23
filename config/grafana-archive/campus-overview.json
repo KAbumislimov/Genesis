@@ -1,0 +1,806 @@
+{
+ "meta": {
+  "type": "db",
+  "canSave": true,
+  "canEdit": true,
+  "canAdmin": true,
+  "canStar": true,
+  "canDelete": true,
+  "slug": "campus-overview",
+  "url": "/d/campus-overview/campus-overview",
+  "expires": "0001-01-01T00:00:00Z",
+  "created": "2026-02-23T02:00:42Z",
+  "updated": "2026-10-11T06:03:06Z",
+  "updatedBy": "Anonymous",
+  "createdBy": "Anonymous",
+  "version": 3,
+  "hasAcl": false,
+  "isFolder": false,
+  "folderId": 1,
+  "folderUid": "cfdxzmcveq3uob",
+  "folderTitle": "Campus",
+  "folderUrl": "/dashboards/f/cfdxzmcveq3uob/campus",
+  "provisioned": true,
+  "provisionedExternalId": "campus-overview.json",
+  "annotationsPermissions": {
+   "dashboard": {
+    "canAdd": true,
+    "canEdit": true,
+    "canDelete": true
+   },
+   "organization": {
+    "canAdd": true,
+    "canEdit": true,
+    "canDelete": true
+   }
+  }
+ },
+ "dashboard": {
+  "annotations": {
+   "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 3,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+   {
+    "gridPos": {
+     "h": 1,
+     "w": 24,
+     "x": 0,
+     "y": 0
+    },
+    "id": 100,
+    "options": {
+     "content": "**Время:** ${__from:date:YYYY-MM-DD HH:mm} — ${__to:date:YYYY-MM-DD HH:mm}  |  Обновление: 30 сек",
+     "mode": "markdown"
+    },
+    "title": "",
+    "type": "text"
+   },
+   {
+    "datasource": {
+     "type": "loki",
+     "uid": "loki"
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 24,
+     "x": 0,
+     "y": 1
+    },
+    "id": 1,
+    "options": {
+     "dedupStrategy": "none",
+     "showLabels": false,
+     "showTime": true,
+     "sortOrder": "Descending",
+     "wrapLogMessage": true
+    },
+    "targets": [
+     {
+      "expr": "{job=~\"varlogs|messages|secure\"} |~ \"(?i)(error|ОШИБКА|exception|failed|denied|timeout|timed out|fatal|critical)\" !~ \"snap.rocketchat-server\"",
+      "refId": "A"
+     }
+    ],
+    "title": "Логи: ошибки и предупреждения (все хосты)",
+    "type": "logs"
+   },
+   {
+    "gridPos": {
+     "h": 2,
+     "w": 24,
+     "x": 0,
+     "y": 6
+    },
+    "id": 10,
+    "options": {
+     "content": "## campus-server",
+     "mode": "markdown"
+    },
+    "title": "",
+    "type": "text"
+   },
+   {
+    "datasource": {
+     "type": "loki",
+     "uid": "loki"
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 12,
+     "x": 0,
+     "y": 8
+    },
+    "id": 2,
+    "options": {
+     "dedupStrategy": "none",
+     "showLabels": false,
+     "showTime": true,
+     "sortOrder": "Descending",
+     "wrapLogMessage": true
+    },
+    "targets": [
+     {
+      "expr": "{host=\"campus-server\"}",
+      "refId": "A"
+     }
+    ],
+    "title": "Логи: campus-server",
+    "type": "logs"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 4,
+     "x": 12,
+     "y": 8
+    },
+    "id": 4,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     }
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"campus-server\"}[5m])) * 100)",
+      "refId": "A"
+     }
+    ],
+    "title": "CPU % campus-server",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 4,
+     "x": 16,
+     "y": 8
+    },
+    "id": 5,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     }
+    },
+    "targets": [
+     {
+      "expr": "(1 - (node_memory_MemAvailable_bytes{instance=\"campus-server\"} / node_memory_MemTotal_bytes{instance=\"campus-server\"})) * 100",
+      "refId": "A"
+     }
+    ],
+    "title": "RAM % campus-server",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 4,
+     "x": 20,
+     "y": 8
+    },
+    "id": 6,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     }
+    },
+    "targets": [
+     {
+      "expr": "100 - ((node_filesystem_avail_bytes{instance=\"campus-server\", mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"campus-server\", mountpoint=\"/\"})",
+      "refId": "A"
+     }
+    ],
+    "title": "Диск % campus-server",
+    "type": "gauge"
+   },
+   {
+    "gridPos": {
+     "h": 2,
+     "w": 24,
+     "x": 0,
+     "y": 14
+    },
+    "id": 11,
+    "options": {
+     "content": "## client1",
+     "mode": "markdown"
+    },
+    "title": "",
+    "type": "text"
+   },
+   {
+    "datasource": {
+     "type": "loki",
+     "uid": "loki"
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 12,
+     "x": 0,
+     "y": 16
+    },
+    "id": 7,
+    "options": {
+     "dedupStrategy": "none",
+     "showLabels": false,
+     "showTime": true,
+     "sortOrder": "Descending",
+     "wrapLogMessage": true
+    },
+    "targets": [
+     {
+      "expr": "{host=\"client1\"}",
+      "refId": "A"
+     }
+    ],
+    "title": "Логи: client1",
+    "type": "logs"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 4,
+     "x": 12,
+     "y": 16
+    },
+    "id": 12,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     }
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"client1\"}[5m])) * 100)",
+      "refId": "A"
+     }
+    ],
+    "title": "CPU % client1",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 4,
+     "x": 16,
+     "y": 16
+    },
+    "id": 13,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     }
+    },
+    "targets": [
+     {
+      "expr": "(1 - (node_memory_MemAvailable_bytes{instance=\"client1\"} / node_memory_MemTotal_bytes{instance=\"client1\"})) * 100",
+      "refId": "A"
+     }
+    ],
+    "title": "RAM % client1",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 4,
+     "x": 20,
+     "y": 16
+    },
+    "id": 14,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     }
+    },
+    "targets": [
+     {
+      "expr": "100 - ((node_filesystem_avail_bytes{instance=\"client1\", mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"client1\", mountpoint=\"/\"})",
+      "refId": "A"
+     }
+    ],
+    "title": "Диск % client1",
+    "type": "gauge"
+   },
+   {
+    "gridPos": {
+     "h": 2,
+     "w": 24,
+     "x": 0,
+     "y": 22
+    },
+    "id": 15,
+    "options": {
+     "content": "## cgtk",
+     "mode": "markdown"
+    },
+    "title": "",
+    "type": "text"
+   },
+   {
+    "datasource": {
+     "type": "loki",
+     "uid": "loki"
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 12,
+     "x": 0,
+     "y": 24
+    },
+    "id": 8,
+    "options": {
+     "dedupStrategy": "none",
+     "showLabels": false,
+     "showTime": true,
+     "sortOrder": "Descending",
+     "wrapLogMessage": true
+    },
+    "targets": [
+     {
+      "expr": "{host=\"cgtk\"}",
+      "refId": "A"
+     }
+    ],
+    "title": "Логи: cgtk",
+    "type": "logs"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 4,
+     "x": 12,
+     "y": 24
+    },
+    "id": 16,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     }
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"cgtk\"}[5m])) * 100)",
+      "refId": "A"
+     }
+    ],
+    "title": "CPU % cgtk",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 4,
+     "x": 16,
+     "y": 24
+    },
+    "id": 17,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     }
+    },
+    "targets": [
+     {
+      "expr": "(1 - (node_memory_MemAvailable_bytes{instance=\"cgtk\"} / node_memory_MemTotal_bytes{instance=\"cgtk\"})) * 100",
+      "refId": "A"
+     }
+    ],
+    "title": "RAM % cgtk",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 4,
+     "x": 20,
+     "y": 24
+    },
+    "id": 18,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     }
+    },
+    "targets": [
+     {
+      "expr": "100 - ((node_filesystem_avail_bytes{instance=\"cgtk\", mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"cgtk\", mountpoint=\"/\"})",
+      "refId": "A"
+     }
+    ],
+    "title": "Диск % cgtk",
+    "type": "gauge"
+   },
+   {
+    "gridPos": {
+     "h": 2,
+     "w": 24,
+     "x": 0,
+     "y": 30
+    },
+    "id": 150,
+    "options": {
+     "content": "## ubuntu (Simurq Park Yasamal)",
+     "mode": "markdown"
+    },
+    "title": "",
+    "type": "text"
+   },
+   {
+    "datasource": {
+     "type": "loki",
+     "uid": "loki"
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 12,
+     "x": 0,
+     "y": 32
+    },
+    "id": 151,
+    "options": {
+     "dedupStrategy": "none",
+     "showLabels": false,
+     "showTime": true,
+     "sortOrder": "Descending",
+     "wrapLogMessage": true
+    },
+    "targets": [
+     {
+      "expr": "{host=\"ubuntu\"}",
+      "refId": "A"
+     }
+    ],
+    "title": "Логи: ubuntu (Simurq)",
+    "type": "logs"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 4,
+     "x": 12,
+     "y": 32
+    },
+    "id": 152,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     }
+    },
+    "targets": [
+     {
+      "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\", instance=\"ubuntu\"}[5m])) * 100)",
+      "refId": "A"
+     }
+    ],
+    "title": "CPU % ubuntu (Simurq)",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 4,
+     "x": 16,
+     "y": 32
+    },
+    "id": 153,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     }
+    },
+    "targets": [
+     {
+      "expr": "(1 - (node_memory_MemAvailable_bytes{instance=\"ubuntu\"} / node_memory_MemTotal_bytes{instance=\"ubuntu\"})) * 100",
+      "refId": "A"
+     }
+    ],
+    "title": "RAM % ubuntu (Simurq)",
+    "type": "gauge"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "prometheus"
+    },
+    "fieldConfig": {
+     "defaults": {
+      "color": {
+       "mode": "palette-classic"
+      },
+      "unit": "percent"
+     },
+     "overrides": []
+    },
+    "gridPos": {
+     "h": 6,
+     "w": 4,
+     "x": 20,
+     "y": 32
+    },
+    "id": 154,
+    "options": {
+     "orientation": "auto",
+     "reduceOptions": {
+      "calcs": [
+       "lastNotNull"
+      ],
+      "fields": "",
+      "values": false
+     }
+    },
+    "targets": [
+     {
+      "expr": "100 - ((node_filesystem_avail_bytes{instance=\"ubuntu\", mountpoint=\"/\"} * 100) / node_filesystem_size_bytes{instance=\"ubuntu\", mountpoint=\"/\"})",
+      "refId": "A"
+     }
+    ],
+    "title": "Диск % ubuntu (Simurq)",
+    "type": "gauge"
+   },
+   {
+    "collapsed": true,
+    "gridPos": {
+     "h": 1,
+     "w": 24,
+     "x": 0,
+     "y": 38
+    },
+    "id": 20,
+    "panels": [],
+    "title": "AppArmor snap (некритичные)",
+    "type": "row"
+   },
+   {
+    "datasource": {
+     "type": "loki",
+     "uid": "loki"
+    },
+    "gridPos": {
+     "h": 4,
+     "w": 24,
+     "x": 0,
+     "y": 39
+    },
+    "id": 21,
+    "options": {
+     "dedupStrategy": "none",
+     "showLabels": false,
+     "showTime": true,
+     "sortOrder": "Descending",
+     "wrapLogMessage": true
+    },
+    "targets": [
+     {
+      "expr": "{job=~\"varlogs|messages|secure\"} |~ \"apparmor=\\\"DENIED\\\"\" |~ \"snap.rocketchat\"",
+      "refId": "A"
+     }
+    ],
+    "title": "Логи: AppArmor Rocket.Chat (информационно)",
+    "type": "logs"
+   }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": [
+   "campus"
+  ],
+  "templating": {
+   "list": []
+  },
+  "time": {
+   "from": "now-1h",
+   "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Campus Overview",
+  "uid": "campus-overview",
+  "version": 3,
+  "weekStart": ""
+ }
+}
